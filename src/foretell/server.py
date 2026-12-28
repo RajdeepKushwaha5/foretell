@@ -37,6 +37,7 @@ from foretell.predict_me import Games
 from foretell.settings import policy
 
 WEB = Path(__file__).parent / "web"
+DATA = Path(__file__).parent / "data"
 REPLIES = "ai-replies"
 ATTACK_TIMEOUT = 60
 _STATUS = {
@@ -158,6 +159,13 @@ def _run_attack(name: str, without_defence: bool) -> dict[str, Any]:
         return dict(json.loads(done.stdout)[0])
     except (ValueError, IndexError):
         raise RuntimeError(f"The attack run failed: {done.stderr[-300:]}") from None
+
+
+def _saved_attack(name: str, without_defence: bool) -> dict[str, Any]:
+    """The same report from a saved run. An attack always ends the same way, and small servers are slow."""
+    file = DATA / ("attacks_defence_off.json" if without_defence else "attacks.json")
+    reports = json.loads(file.read_text(encoding="utf-8"))
+    return {**next(r for r in reports if r["id"] == name), "saved": True}
 
 
 agents_api = APIRouter(prefix="/api")
@@ -355,6 +363,8 @@ def choose_brain(request: Request, body: BrainChoice) -> dict[str, str]:
 def attack(request: Request, name: str, body: AttackRequest) -> dict[str, Any]:
     if name not in ATTACKS or (body.without_defence and ATTACKS[name].off is None):
         raise Refused("NOT_FOUND", "Unknown attack.")
+    if getattr(_app(request), "saved_attacks", False):
+        return _saved_attack(name, body.without_defence)
     lock: threading.Lock = _app(request).attack_lock
     if not lock.acquire(blocking=False):
         raise Refused("TOO_MANY", "Another attack is still running.")

@@ -1,7 +1,7 @@
 """A public page where every visitor gets a private network of their own.
 
 The visitor's teacher key decides which network answers. Nothing is shared between visitors, live AI is
-off, and a network that nobody uses is deleted.
+off, attacks show their saved runs, and a network that nobody uses is deleted.
 """
 
 from __future__ import annotations
@@ -26,7 +26,6 @@ from foretell.server import create_app, open_crew
 MAX_VISITS = 12
 IDLE_SECONDS = 15 * 60
 MIN_STAY_SECONDS = 3 * 60  # a new visitor may only take the place of someone who left
-ATTACKS_AT_ONCE = 2
 
 
 @dataclass
@@ -46,7 +45,6 @@ class Visits:
         self._home, self._pace, self._clock = home, pace, clock
         self._open: dict[str, Visit] = {}
         self._guard, self._opening = threading.Lock(), threading.Lock()
-        self._attacks = threading.BoundedSemaphore(ATTACKS_AT_ONCE)
         self._ready = home / "ready"
         open_crew(self._ready).net.engine.dispose()  # every visit starts as a copy of this network
 
@@ -60,7 +58,7 @@ class Visits:
             shutil.copytree(self._ready, folder, dirs_exist_ok=True)
             app = create_app(folder, pace=self._pace)
             key = app.state.teacher_key = secrets.token_urlsafe(18)
-            app.state.attack_lock = self._attacks
+            app.state.saved_attacks = True
             app.state.runner.start()
             with self._guard:
                 self._open[key] = Visit(app, folder, self._clock())

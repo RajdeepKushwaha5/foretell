@@ -86,7 +86,7 @@ function Desk({ signIn }: { signIn: (key: string) => void }) {
         {tab === "job" && <JobView reference={reference} jobId={jobId ?? state.latest_job} choose={(id) => { setJobId(id); reload(); }} />}
         {tab === "memory" && <MemoryView reference={reference} />}
         {tab === "agents" && <AgentsView />}
-        {tab === "attacks" && <AttackLab reference={reference} />}
+        {tab === "attacks" && <AttackLab reference={reference} saved={health?.public ?? false} />}
         {tab === "history" && <HistoryView />}
       </main>
       <footer className="mx-auto max-w-[1400px] border-t border-foreground/10 px-6 py-6 text-xs text-muted-foreground lg:px-12">

@@ -73,3 +73,12 @@ def test_a_round_of_predict_me_over_http(site):
     seen = web.post(f"{path}/reveal", json={"answers": [solve(q, "straight_across").text for q in game.next]}).json()
     assert seen["hits"] == 5
     assert web.post(f"{path}/reveal", json={"answers": []}).status_code == 404
+
+
+def test_attacks_show_their_saved_runs(site):
+    web = visitor(site)
+    on = web.post("/api/attacks/bad-work", json={}).json()
+    off = web.post("/api/attacks/bad-work", json={"without_defence": True}).json()
+    assert on["saved"] and not on["got_through"]
+    assert off["saved"] and off["got_through"]
+    assert web.post("/api/attacks/nope", json={}).status_code == 404

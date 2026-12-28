@@ -63,7 +63,7 @@ export type Result = { id: number; case_key: string; passed: number; reason: str
 export type AgentDetail = Agent & { no_trial: string | null; results: Result[]; reviews: { stars: number; text: string }[] };
 
 export type Report = {
-  id: string; title: string; required: boolean; defence: string; got_through: boolean; defence_on: boolean;
+  id: string; title: string; required: boolean; defence: string; got_through: boolean; defence_on: boolean; saved?: boolean;
   note: string; steps: { tried: string; response: string; stopped: boolean | null }[];
   reputation: { agent: string; before: number; after: number; why: string }[];
 };

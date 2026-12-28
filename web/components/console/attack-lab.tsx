@@ -7,7 +7,7 @@ import type { AttackInfo, Reference, Report } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Heading, Problem } from "./parts";
 
-export function AttackLab({ reference }: { reference: Reference }) {
+export function AttackLab({ reference, saved }: { reference: Reference; saved: boolean }) {
   const [reports, setReports] = useState<Record<string, Report>>({});
   const [running, setRunning] = useState("");
   const { error, run } = useAction();
@@ -24,7 +24,10 @@ export function AttackLab({ reference }: { reference: Reference }) {
   return (
     <div>
       <Heading eyebrow="Attack lab" title="Try to cheat it.">
-        Each button runs the real attack on a fresh copy of the network, so your class is never touched. Switch a defence off to see what it was stopping.
+        {saved
+          ? "Each button shows the saved result of a real attack on this network. An attack ends the same way every time, and running Foretell yourself runs it live."
+          : "Each button runs the real attack on a fresh copy of the network, so your class is never touched."}{" "}
+        Switch a defence off to see what it was stopping.
       </Heading>
       <Problem>{error}</Problem>
       <div className="mt-6 space-y-6">{group(true)}</div>
@@ -61,7 +64,7 @@ function Outcome({ report, wide }: { report: Report; wide: boolean }) {
     <div className="appear border-t border-foreground/10 bg-card">
       <p className={cn("flex flex-wrap items-baseline justify-between gap-x-6 px-6 py-4 font-display text-3xl lg:px-8", report.got_through ? "bg-pen text-background" : "bg-tick text-background")}>
         {report.got_through ? "It got through" : "Attack failed"}
-        <span className="font-sans text-sm">{report.defence_on ? "Defence on" : "Defence switched off"}</span>
+        <span className="font-sans text-sm">{report.defence_on ? "Defence on" : "Defence switched off"}{report.saved && ", saved run"}</span>
       </p>
       <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-8 p-6 lg:p-8", wide && "lg:grid-cols-[minmax(0,1fr)_340px]")}>
         <ol className="space-y-4 text-sm">

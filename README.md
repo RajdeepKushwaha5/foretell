@@ -3,6 +3,8 @@
 **A network of AI agents that finds out why students get a topic wrong. No agent is believed until it correctly predicts
 what a student will write next.**
 
+**[Watch the demo video](https://youtu.be/TyFb0RHnwqU)** (4 min 35 s) | [One-page proposal and AI log](PROPOSAL.md) | [Try it in two minutes](#try-it-in-two-minutes)
+
 ![A live job: the first agent predicts 6 of 13 answers and is marked wrong, its rival predicts 13 of 13](docs/images/live-job.png)
 
 ## The idea in one minute
@@ -60,7 +62,7 @@ Prefer the terminal? `foretell demo` runs one full job, and `foretell attack` ru
 | Trust and safety, three attacks (25) | [Trust](#trust), [the attacks](#the-attacks), the Attack lab page | `foretell attack` |
 | Code (20) | [Project structure](#project-structure), [tests](#tests), [decisions](#decisions) | `pytest` |
 | Originality (15) | [The idea](#the-idea-in-one-minute), [Can it predict you?](#can-it-predict-you) | `foretell measure` |
-| Demo and AI log (15) | [PROPOSAL.md](PROPOSAL.md), [saved AI runs](docs/evidence) | `foretell serve` |
+| Demo and AI log (15) | [Demo video](https://youtu.be/TyFb0RHnwqU), [PROPOSAL.md](PROPOSAL.md), [saved AI runs](docs/evidence) | `foretell serve` |
 
 The class, the students and their answers are all made up.
 
@@ -216,8 +218,8 @@ foretell serve --public
 ```
 
 Every visitor gets a private copy of the network, so nobody needs a key and nobody can disturb anyone else. Live AI is
-off, and a copy is deleted once its visitor has been gone for 15 minutes. [deploy/space](deploy/space) holds the two files
-for hosting it as a Docker Space.
+off, the Attack lab shows saved runs, and a copy is deleted once its visitor has been gone for 15 minutes. The tests check
+that a saved attack matches a live one. [render.yaml](render.yaml) and [deploy/Dockerfile](deploy/Dockerfile) host it on Render.
 
 ### PostgreSQL and separate workers (optional)
 
@@ -241,7 +243,7 @@ pip install -e . --group dev
 pytest --cov
 ```
 
-218 tests, 94% coverage. They cover the rules, every attack with its defence on and off, the API, workers that only have
+219 tests, 94% coverage. They cover the rules, every attack with its defence on and off, the API, workers that only have
 their keys, the saved AI replies and restarting from a saved database. [CI](.github/workflows/checks.yml) runs them with ruff, strict
 mypy and the page build.
 
@@ -261,7 +263,7 @@ src/foretell/
   server.py    API and page               data/       settings, topic map, saved AI replies, results
 web/           the page's source (Next.js). The built page is already in src/foretell/web
 tests/         the test suite
-deploy/space/  files for hosting the public page
+deploy/        the container for the public page
 docs/evidence/ the saved AI runs
 ```
 
