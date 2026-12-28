@@ -56,7 +56,7 @@ export function PredictMeSection() {
               </li>
             ))}
           </ol>
-          <p className="mt-10 max-w-md text-sm text-background/60">This round uses fixed rules, not AI: the same mistake list and scoring the Exam Desk uses. Nothing you type is saved.</p>
+          <p className="mt-10 max-w-md text-sm text-background/60">This round uses fixed rules, not AI: four of the twelve mistakes the Exam Desk knows, with the same scoring. Nothing you type is saved.</p>
         </Reveal>
 
         <div className="min-h-[34rem] bg-card p-6 text-foreground lg:p-10" aria-live="polite">

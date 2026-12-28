@@ -11,10 +11,10 @@ controls_per_three = 2           # control questions for every three that show t
 failure_weight = 3               # one failure counts three times
 start_weight = 5                 # keeps early scores low
 practice_tries = 5               # practice cases a new agent may try
-practice_passes = 2              # how many of them can count: too few for a normal job
+practice_passes = 2              # how many of them can count: too few for any real job
 trial_passes = 3                 # small trial jobs that can count. Only the teacher opens one
 small_group = 3                  # largest group for less trusted agents
-small_job_trust = 20
+small_job_trust = 30             # just above what practice alone can earn
 normal_job_trust = 40
 
 [finder]

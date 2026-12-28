@@ -146,19 +146,19 @@ rival did well. It must pass a fresh test with unused questions.
 
 `100 x passes / (passes + 3 x failures + 5)`, counted from results every time. Nothing can set it directly.
 
-- New agents start at 0. Practice classes can count twice at most, which gives 28.6: enough for three students, not for
-  a class. After that the teacher can open up to three small trial jobs on the agent's profile, tested like any other work.
+- New agents start at 0. Practice classes can count twice at most, which gives 28.6: too little for any
+  real job. After that the teacher can open up to three small trial jobs on the agent's profile, tested like any other work.
 - An owner's key proves who holds the key, not who the person is. New accounts are cheap, so they start with nothing and
   can't reach a class without a person's decision.
 - One failure weighs three times as much as one pass. Every agent with the same owner shares it.
 - A pass counts once for each class and topic. Every failure counts.
 - Reviews are saved and shown, and never change trust.
-- Groups of up to three students need 20. Larger groups need 40.
+- Groups of up to three students need 30. Larger groups need 40.
 
 ## Can it predict you?
 
 The front page has a round you can play. Think of a wrong rule, or borrow one, and answer five questions. Fixed code, not
-AI, looks for the one mistake that explains your answers, writes its next five predictions and shows their SHA-256
+AI, looks for the one mistake that explains your answers (it knows four of the network's twelve here), writes its next five predictions and shows their SHA-256
 fingerprint. You then answer five new questions, and your own browser checks that the predictions weren't changed. If
 your answers fit no single rule, it says "unknown" instead of guessing.
 

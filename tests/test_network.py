@@ -1,6 +1,7 @@
 """Joining, signatures, permissions, human control, trust and the add-only history."""
 
 import json
+import time
 
 import pytest
 from sqlalchemy import insert, select, update
@@ -10,6 +11,7 @@ from foretell import jobs, memory
 from foretell.agents.crew import TOPIC
 from foretell.audit import verify_all
 from foretell.db import agents, history, results, tests
+from foretell.discovery import rank
 from foretell.errors import MESSAGES, Refused
 from foretell.history import Checkpoints, problems
 from foretell.identity import Key, agent_id, canonical, verify
@@ -264,14 +266,17 @@ def test_reviews_never_change_trust(crew):
     refused("UNKNOWN_AGENT", lambda: dev.send("leave_review", {"target_id": "nobody", "stars": 5}))
 
 
-def test_practice_alone_never_reaches_a_normal_job(crew):
+def test_practice_alone_never_reaches_a_real_job(crew):
     learner = crew.add("Learner", "New Labs", CHALLENGER)
     team = {**crew.partners(), CHALLENGER: learner.id}
     crew.run(jobs.open_job(crew.net, "practice-91", TOPIC, kind="practice", team=team))
     crew.run(jobs.open_job(crew.net, "practice-92", TOPIC, kind="practice", team=team))
     refused("NOT_ALLOWED", lambda: jobs.open_job(crew.net, "practice-93", TOPIC, kind="practice", team=team))
     rules = policy()["trust"]
-    assert rules["small_job_trust"] < score(crew, learner) < rules["normal_job_trust"]
+    assert score(crew, learner) == 28.6 < rules["small_job_trust"] < rules["normal_job_trust"]
+    with crew.net.read() as db:
+        found = rank(db, skill=CHALLENGER, kind="real", group_size=1, team=[], excluded=[], now=time.time())
+    assert next(c for c in found if c.agent_id == learner.id).reason == "Trust 28.6, and this job needs 30"
 
 
 def test_only_the_teacher_can_take_a_newcomer_further(crew):

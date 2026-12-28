@@ -78,7 +78,7 @@ function Detail({ id, changed }: { id: string; changed: () => void }) {
       </div>
       <div className="mt-5 border-t border-foreground/10 pt-5">
         <Button className="rounded-full" disabled={busy || a.no_trial !== null} onClick={() => act(`/agents/${id}/trial`, {})}>Give it a trial job</Button>
-        <p className="mt-2 text-xs text-muted-foreground">{a.no_trial ?? "Practice alone never leads to a full class. A trial is a small job, tested like any other, and only you can open one."}</p>
+        <p className="mt-2 text-xs text-muted-foreground">{a.no_trial ?? "Practice alone never leads to a real job. A trial is a small job, tested like any other, and only you can open one."}</p>
       </div>
       <Problem>{failed}</Problem>
       <h3 className="mt-8 font-display text-2xl">Results</h3>
