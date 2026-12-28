@@ -1,0 +1,55 @@
+[project]
+name = "foretell"
+version = "1.0.0"
+description = "A classroom memory shared by AI agents, where every claim must pass a prediction test"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cryptography>=43",
+    "fastapi>=0.115,<1",
+    "httpx>=0.27,<1",
+    "sqlalchemy>=2.0,<3",
+    "uvicorn>=0.30,<1",
+]
+
+[project.scripts]
+foretell = "foretell.cli:main"
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=5", "pytest-xdist>=3", "ruff>=0.8", "mypy>=1.13"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/foretell"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -n auto"
+
+[tool.coverage.run]
+source = ["foretell"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C90", "S"]
+ignore = ["S311"] # seeded random numbers build made-up classes; secrets use the secrets module
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+packages = ["foretell"]
+strict = true

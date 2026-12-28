@@ -1,0 +1,9 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "tokens": 312,
+ "reply": {
+  "note": "If you make the bottom number bigger, you must make the top number bigger by the same amount. For example, 2/3 becomes 4/6 when you multiply both top and bottom by 2, and 4/6 is the same size as 2/3. Remember: whatever you do to the bottom, do the same to the top."
+ },
+ "effort": "low",
+ "prompt": "Write a note a teacher can read aloud to students aged 10 to 12 who make this fraction mistake: Changes the bottom number but not the top. The idea to teach: When you multiply the bottom, multiply the top by the same number.\nThree short, friendly sentences with one small correct worked example. Check that every sentence is true. Plain words, and fractions written like 2/3, never LaTeX.\nReply with JSON only: {\"note\":\"...\"}"
+}

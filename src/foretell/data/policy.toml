@@ -1,0 +1,39 @@
+# Every number that decides something lives here. Each job saves a hash of this file.
+
+[test]
+pass_share = 0.80                # exact predictions needed to pass
+wrong_share = 0.50               # at or below this, the claim is wrong
+min_questions = 5                # fewest questions for one claim
+max_retests = 1                  # extra rounds for an unclear claim
+controls_per_three = 2           # control questions for every three that show the mistake
+
+[trust]
+failure_weight = 3               # one failure counts three times
+start_weight = 5                 # keeps early scores low
+practice_tries = 5               # practice cases a new agent may try
+practice_passes = 2              # how many of them can count: too few for a normal job
+trial_passes = 3                 # small trial jobs that can count. Only the teacher opens one
+small_group = 3                  # largest group for less trusted agents
+small_job_trust = 20
+normal_job_trust = 40
+
+[finder]
+min_fit = 0.80                   # share of past answers a mistake must explain
+min_wrong_explained = 2
+
+[challenger]
+min_rival_fit = 0.20             # share of the group's wrong answers a rival must explain
+min_separating_questions = 2
+
+[classroom]
+slip_rate = 0.05                 # random slips by made-up students
+old_after_days = 14              # when a claim needs testing again
+
+[limits]
+message_max_age_seconds = 120
+step_timeout_seconds = 30
+step_timeout_ai_seconds = 90
+jobs_at_once = 2
+max_message_bytes = 65536
+messages_per_minute = 600
+max_agents = 500

@@ -1,0 +1,9 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "tokens": 298,
+ "reply": {
+  "note": "When we add fractions we keep the size of each piece the same, so we must use a common bottom number. For example, 1/4 + 2/4 = (1+2)/4 = 3/4 because the pieces are all fourths. Adding the tops and the bottoms, like 1/4 + 2/4 = 3/8, would change the size of the pieces and is not correct."
+ },
+ "effort": "low",
+ "prompt": "Write a note a teacher can read aloud to students aged 10 to 12 who make this fraction mistake: Adds the tops and adds the bottoms. The idea to teach: The bottom names the size of the piece. Adding pieces doesn't change their size.\nThree short, friendly sentences with one small correct worked example. Check that every sentence is true. Plain words, and fractions written like 2/3, never LaTeX.\nReply with JSON only: {\"note\":\"...\"}"
+}

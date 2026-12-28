@@ -1,0 +1,18 @@
+[
+  {"id": "times_facts", "name": "Multiplication facts", "needs": []},
+  {"id": "divide_facts", "name": "Division facts", "needs": ["times_facts"]},
+  {"id": "factors", "name": "Factors and multiples", "needs": ["times_facts"]},
+  {"id": "lcm", "name": "Lowest common multiple", "needs": ["factors"]},
+  {"id": "fraction_meaning", "name": "What a fraction means", "needs": ["divide_facts"]},
+  {"id": "equivalent", "name": "Equivalent fractions", "needs": ["fraction_meaning", "times_facts"]},
+  {"id": "simplify", "name": "Simplifying fractions", "needs": ["equivalent", "factors"]},
+  {"id": "compare", "name": "Comparing fractions", "needs": ["equivalent"]},
+  {"id": "ratios", "name": "Ratios", "needs": ["equivalent"]},
+  {"id": "add_like", "name": "Adding fractions, same bottoms", "needs": ["fraction_meaning"]},
+  {"id": "mixed", "name": "Mixed numbers", "needs": ["fraction_meaning", "add_like"]},
+  {"id": "add_unlike", "name": "Adding fractions, different bottoms", "needs": ["add_like", "equivalent", "lcm"]},
+  {"id": "subtract", "name": "Subtracting fractions", "needs": ["add_unlike", "mixed"]},
+  {"id": "multiply", "name": "Multiplying fractions", "needs": ["fraction_meaning", "times_facts"]},
+  {"id": "divide", "name": "Dividing fractions", "needs": ["multiply"]},
+  {"id": "equations", "name": "Equations with fractions", "needs": ["add_unlike", "multiply"]}
+]
