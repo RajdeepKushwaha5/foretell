@@ -27,7 +27,8 @@ share failures, and reviews never count. Practice alone is never enough for a re
 new account starts at zero.
 
 **You can try it on yourself.** On the front page, play a student with a wrong rule. Foretell locks what you will write next,
-and your browser checks that nothing was changed.
+and your browser checks that nothing was changed. Then change sides: be the agent, predict a student's next
+answers, and watch your own trust rise or fall by the network's formula.
 
 **Built with** Python 3.12, FastAPI, PostgreSQL 17, SQLAlchemy, Docker Compose, Ed25519 signatures, Next.js 16, TypeScript
 and gpt-oss-120b on Groq. In Docker, agents run apart from the database and the exam's secret.

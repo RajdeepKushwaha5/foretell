@@ -29,6 +29,7 @@ from foretell.agents.crew import Crew, build, reopen
 from foretell.agents.remote import hand_out_keys
 from foretell.agents.runner import Runner
 from foretell.attacks import ATTACKS
+from foretell.be_agent import Players
 from foretell.errors import Refused
 from foretell.exam.desk import ExamDesk
 from foretell.identity import Key
@@ -190,6 +191,18 @@ def start_round(request: Request) -> dict[str, Any]:
 def play_round(request: Request, game: str, step: Literal["lock", "reveal"], body: Answers) -> dict[str, Any]:
     games: Games = _app(request).games
     return games.lock(game, body.answers) if step == "lock" else games.reveal(game, body.answers)
+
+
+@agents_api.post("/be-agent", status_code=201)
+def new_student(request: Request, player: Annotated[str, Query(max_length=64)] = "") -> dict[str, Any]:
+    players: Players = _app(request).players
+    return players.start(player)
+
+
+@agents_api.post("/be-agent/{player}/check")
+def check_player(request: Request, player: str, body: Answers) -> dict[str, Any]:
+    players: Players = _app(request).players
+    return players.check(player, body.answers)
 
 
 @agents_api.post("/join")
@@ -428,7 +441,7 @@ def create_app(
         runner.stop()
 
     app = FastAPI(title="Foretell", version="1.0.0", lifespan=life)
-    app.state.public, app.state.games = public, Games()
+    app.state.public, app.state.games, app.state.players = public, Games(), Players()
     app.state.crew, app.state.runner, app.state.attack_lock = crew, runner, threading.Lock()
     given = os.environ.get("FORETELL_TEACHER_KEY")
     app.state.teacher_key, app.state.show_key = given or _secret(folder, "teacher.key")[:20], not given

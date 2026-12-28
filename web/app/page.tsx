@@ -1,4 +1,5 @@
 import { AttacksSection } from "@/components/landing/attacks-section";
+import { BeAgentSection } from "@/components/landing/be-agent-section";
 import { ArchitectureSection } from "@/components/landing/architecture-section";
 import { ClosingSection } from "@/components/landing/closing-section";
 import { HeroSection } from "@/components/landing/hero-section";
@@ -15,6 +16,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <PredictMeSection />
+        <BeAgentSection />
         <ProblemSection />
         <HowItWorksSection />
         <ArchitectureSection />

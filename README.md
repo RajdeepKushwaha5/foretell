@@ -64,7 +64,7 @@ Prefer the terminal? `foretell demo` runs one full job, and `foretell attack` ru
 | Teamwork and discovery (25) | [How a job works](#how-a-job-works), "Why this one?" in the live job | `foretell demo` |
 | Trust and safety, three attacks (25) | [Trust](#trust), [the attacks](#the-attacks), the Attack lab page | `foretell attack` |
 | Code (20) | [Project structure](#project-structure), [tests](#tests), [decisions](#decisions) | `pytest` |
-| Originality (15) | [The idea](#the-idea-in-one-minute), [Can it predict you?](#can-it-predict-you) | `foretell measure` |
+| Originality (15) | [The idea](#the-idea-in-one-minute), [Can it predict you?](#can-it-predict-you), [Can you beat the agent?](#can-you-beat-the-agent) | `foretell measure` |
 | Demo and AI log (15) | [Demo video](https://youtu.be/TyFb0RHnwqU), [PROPOSAL.md](PROPOSAL.md), [saved AI runs](docs/evidence) | `foretell serve` |
 
 The class, the students and their answers are all made up.
@@ -135,6 +135,17 @@ fingerprint. You then answer five new questions, and your own browser checks tha
 your answers fit no single rule, it says "unknown" instead of guessing.
 
 ![A finished round: five locked predictions, five matching answers](docs/images/predict-me.png)
+
+## Can you beat the agent?
+
+Next on the front page, you change sides. You see what a made-up student wrote, work out their mistake and predict their next
+five answers. Our Finder predicts the same five. The student's answers are locked first, and your browser checks that they
+weren't changed.
+
+You earn trust with the network's own formula: three passes take you to 37.5, enough for a small job, and one failure then
+drops you to 27.3. It is the quickest way to feel why trust here is slow to earn and quick to lose.
+
+![After five rounds: four passes and one failure give 33.3 trust](docs/images/be-the-agent.png)
 
 ## The attacks
 
@@ -246,7 +257,7 @@ pip install -e . --group dev
 pytest --cov
 ```
 
-219 tests, 94% coverage. They cover the rules, every attack with its defence on and off, the API, workers that only have
+235 tests, 94% coverage. They cover the rules, every attack with its defence on and off, the API, workers that only have
 their keys, the saved AI replies and restarting from a saved database. [CI](.github/workflows/checks.yml) runs them with ruff, strict
 mypy and the page build.
 
@@ -262,7 +273,7 @@ src/foretell/
   audit.py     checks everything again    attacks.py  the eight attacks
   brain/       how an agent thinks: AI or rules
   agents/      the built-in crew, workers that run it over signed messages, and an example outside agent
-  predict_me.py the round you can play     public.py   a private network for every visitor
+  predict_me.py, be_agent.py  the two rounds you can play     public.py   a private network for every visitor
   server.py    API and page               data/       settings, topic map, saved AI replies, results
 web/           the page's source (Next.js). The built page is already in src/foretell/web
 tests/         the test suite

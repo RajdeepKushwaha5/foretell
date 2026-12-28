@@ -6,7 +6,7 @@ import { api, useAction } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./reveal";
 
-type Asked = { text: string; options: string[] };
+export type Asked = { text: string; options: string[] };
 type Rule = { id: string; name: string; example: string };
 type Round = { game: string; questions: Asked[]; rules: Rule[] };
 type Locked = { found: false; reason: string } | { found: true; questions: Asked[]; hash: string };
@@ -16,7 +16,7 @@ type Result = {
 };
 
 /** Checks in the visitor's own browser that the predictions are the ones that were locked. */
-async function sameHash(text: string, hash: string): Promise<boolean | null> {
+export async function sameHash(text: string, hash: string): Promise<boolean | null> {
   if (!window.crypto?.subtle) return null; // only offered on secure addresses
   const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("") === hash;
@@ -97,7 +97,7 @@ function at(round: Round | null, locked: Locked | null, result: Result | null) {
   return locked?.found ? 2 : round && locked ? 1 : 0;
 }
 
-function Sheet({ title, questions, rules, action, busy, send }: {
+export function Sheet({ title, questions, rules, action, busy, send }: {
   title: string; questions: Asked[]; rules?: Rule[]; action: string; busy: boolean; send: (answers: string[]) => void;
 }) {
   const [answers, setAnswers] = useState<string[]>(questions.map(() => ""));

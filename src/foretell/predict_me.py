@@ -46,7 +46,7 @@ class Game:
     locked: str = ""  # the exact text whose hash the visitor got
 
 
-def _expects(question: Question, rule: str | None) -> str:
+def expects(question: Question, rule: str | None) -> str:
     return solve(question, rule).key
 
 
@@ -69,7 +69,7 @@ def _draw(rng: random.Random, topics: Sequence[str]) -> Question:
 
 
 def _tells_rules_apart(questions: Sequence[Question]) -> bool:
-    patterns = {tuple(_expects(q, rule) for q in questions) for rule in RULES}
+    patterns = {tuple(expects(q, rule) for q in questions) for rule in RULES}
     return len(patterns) == len(RULES) and all(sum(shows(q, rule) for q in questions) >= MIN_WRONG for rule in RULES)
 
 
@@ -96,7 +96,7 @@ def next_questions(rng: random.Random, rule: str, used: Sequence[Question]) -> l
     return found
 
 
-def _read(questions: Sequence[Question], answers: Sequence[object]) -> list[str]:
+def read_answers(questions: Sequence[Question], answers: Sequence[object]) -> list[str]:
     if len(answers) != len(questions):
         raise Refused("BAD_FORM", "Answer every question.")
     try:
@@ -105,9 +105,9 @@ def _read(questions: Sequence[Question], answers: Sequence[object]) -> list[str]
         raise Refused("BAD_FORM", f"{problem}.") from None
 
 
-def _find_rule(questions: Sequence[Question], wrote: Sequence[str]) -> str | None:
+def find_rule(questions: Sequence[Question], wrote: Sequence[str]) -> str | None:
     """The one rule that explains every answer, right and wrong. A near fit isn't enough to name a cause."""
-    fits = [rule for rule in RULES if [_expects(q, rule) for q in questions] == list(wrote)]
+    fits = [rule for rule in RULES if [expects(q, rule) for q in questions] == list(wrote)]
     return fits[0] if len(fits) == 1 else None
 
 
@@ -133,17 +133,17 @@ class Games:
             }
             for r in RULES
         ]
-        return {"game": name, "questions": [_shown(q) for q in game.first], "rules": rules}
+        return {"game": name, "questions": [shown(q) for q in game.first], "rules": rules}
 
     def lock(self, name: str, answers: Sequence[object]) -> dict[str, Any]:
         game = self._game(name)
         if game.locked:
             raise Refused("WRONG_STEP", "These predictions are already locked.")
-        wrote = _read(game.first, answers)
-        wrong = sum(w != _expects(q, None) for q, w in zip(game.first, wrote, strict=True))
+        wrote = read_answers(game.first, answers)
+        wrong = sum(w != expects(q, None) for q, w in zip(game.first, wrote, strict=True))
         if wrong == 0:
             return {"found": False, "reason": "Every answer is right, so there is no mistake to find."}
-        rule = _find_rule(game.first, wrote) if wrong >= MIN_WRONG else None
+        rule = find_rule(game.first, wrote) if wrong >= MIN_WRONG else None
         if rule is None:
             return {
                 "found": False,
@@ -158,7 +158,7 @@ class Games:
             game.rule, game.next, game.locked = rule, questions, locked
         return {
             "found": True,
-            "questions": [_shown(q) for q in questions],
+            "questions": [shown(q) for q in questions],
             "hash": sha256(locked.encode()).hexdigest(),
         }
 
@@ -166,10 +166,10 @@ class Games:
         game = self._game(name)
         if not game.locked:
             raise Refused("WRONG_STEP", "Nothing is locked yet.")
-        wrote = _read(game.next, answers)
+        wrote = read_answers(game.next, answers)
         with self._guard:
             self._games.pop(name, None)  # one reveal for each lock
-        hits = [w == _expects(q, game.rule) for q, w in zip(game.next, wrote, strict=True)]
+        hits = [w == expects(q, game.rule) for q, w in zip(game.next, wrote, strict=True)]
         cause = LIBRARY[game.rule]
         return {
             "locked": game.locked,
@@ -192,7 +192,7 @@ class Games:
         return game
 
 
-def _shown(question: Question) -> dict[str, Any]:
+def shown(question: Question) -> dict[str, Any]:
     a = question.numbers
     options = [f"{a[0]}/{a[1]}", f"{a[2]}/{a[3]}"] if question.topic == "compare" else []
     return {"text": question.text, "options": options}
