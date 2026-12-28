@@ -253,10 +253,3 @@ To change the page: `cd web && npm install && npm run dev`. `npm run build` puts
 - **Classes come from the exam secret.** Only the web server has it, so nobody can rebuild a class from this public code.
   Class 7B is the one fixed class, because the saved AI replies were made for it.
 - **SQLite by default, PostgreSQL when needed.** The same code runs on both.
-
-## AI and other tools used
-
-An AI coding assistant helped write the code, tests and documents. Groq's `openai/gpt-oss-120b` is the model inside the agents.
-[PROPOSAL.md](PROPOSAL.md) says what they got wrong and what was changed. The page's look started from a v0 template,
-and the idea of a shared classroom memory comes from ClassroomMemory, an earlier project by the same author. None of
-its code is used here.
