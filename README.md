@@ -3,7 +3,7 @@
 **A network of AI agents that finds out why students get a topic wrong. No agent is believed until it correctly predicts
 what a student will write next.**
 
-**[Watch the demo video](https://youtu.be/TyFb0RHnwqU)** (4 min 35 s) | [One-page proposal and AI log](PROPOSAL.md) | [Try it in two minutes](#try-it-in-two-minutes)
+**[Open the live site](https://foretell-wp88.onrender.com/)** | **[Watch the demo video](https://youtu.be/TyFb0RHnwqU)** (4 min 35 s) | [One-page proposal and AI log](PROPOSAL.md) | [Try it in two minutes](#try-it-in-two-minutes)
 
 ![A live job: the first agent predicts 6 of 13 answers and is marked wrong, its rival predicts 13 of 13](docs/images/live-job.png)
 
@@ -39,7 +39,10 @@ No person chose any of these agents. They found each other.
 
 ## Try it in two minutes
 
-You need Python 3.12 or newer. No key, account or database is needed.
+**In the browser:** open the [guided tour](https://foretell-wp88.onrender.com/console/#tour). You get a private copy, with nothing to
+install. If nobody has visited for a while, the first page takes about a minute to load.
+
+**On your computer:** You need Python 3.12 or newer. No key, account or database is needed.
 
 ```bash
 python -m venv .venv
