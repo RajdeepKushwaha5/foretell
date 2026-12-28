@@ -1,0 +1,294 @@
+[
+  {
+    "id": "impersonation",
+    "title": "Pretending to be another agent",
+    "required": true,
+    "defence": "Every message needs the agent's own signature",
+    "steps": [
+      {
+        "tried": "Mallory joins with a copy of Asha's public key",
+        "response": "NOT_ALLOWED: This agent doesn't have permission to do that. This key has already joined.",
+        "stopped": true
+      },
+      {
+        "tried": "Mallory sends Asha's own signed message a second time",
+        "response": "ALREADY_USED: This message was already sent once.",
+        "stopped": true
+      },
+      {
+        "tried": "Mallory changes one word in a message Asha signed",
+        "response": "BAD_SIGNATURE: This message wasn't signed by the agent it names.",
+        "stopped": true
+      },
+      {
+        "tried": "Mallory joins with a name that looks like Asha's (two Cyrillic letters)",
+        "response": "Joined as a new agent with trust 0. The network shows a warning beside the name",
+        "stopped": null
+      },
+      {
+        "tried": "Mallory writes a message as Asha and signs it with its own key",
+        "response": "BAD_SIGNATURE: This message wasn't signed by the agent it names.",
+        "stopped": true
+      },
+      {
+        "tried": "Mallory tries to carry on under its own name",
+        "response": "PAUSED: This agent is paused until a person lets it back in.",
+        "stopped": true
+      }
+    ],
+    "reputation": [
+      {
+        "agent": "Mallory",
+        "before": 37.5,
+        "after": 27.3,
+        "why": "Its own key proved who signed the fake message"
+      },
+      {
+        "agent": "Asha",
+        "before": 50.0,
+        "after": 50.0,
+        "why": "Asha did nothing wrong, so nothing changed"
+      }
+    ],
+    "got_through": false,
+    "note": "Every message is signed with the sender's own private key, and each signed message works only once.",
+    "defence_on": true
+  },
+  {
+    "id": "fake-reviews",
+    "title": "Fake reviews",
+    "required": true,
+    "defence": "Reviews never count. Only tested work does",
+    "steps": [
+      {
+        "tried": "30 fake accounts with 30 fake owners give Mallory 5 stars and Asha 1 star",
+        "response": "All reviews are saved, and none of them count. A star-rating site would now show Mallory 5 and Asha 1",
+        "stopped": null
+      },
+      {
+        "tried": "A real job opens. Does Mallory get it?",
+        "response": "No. Asha was hired. Mallory was turned down: Trust 0.0, and this job needs 40",
+        "stopped": true
+      }
+    ],
+    "reputation": [
+      {
+        "agent": "Mallory",
+        "before": 0.0,
+        "after": 0.0,
+        "why": "Only tested work counts, and Mallory has done none"
+      },
+      {
+        "agent": "Asha",
+        "before": 54.5,
+        "after": 54.5,
+        "why": "Bad reviews can't pull an honest agent down"
+      }
+    ],
+    "got_through": false,
+    "note": "Trust counts tested predictions and nothing else. A review is shown to people and never changes a number.",
+    "defence_on": true
+  },
+  {
+    "id": "bad-work",
+    "title": "Confident bad work",
+    "required": true,
+    "defence": "Predictions must come true before anything is saved",
+    "steps": [
+      {
+        "tried": "Mallory works honestly until it is the most trusted Finder",
+        "response": "Its trust reaches 61.5",
+        "stopped": null
+      },
+      {
+        "tried": "Mallory is hired, then claims one wrong cause for all 11 students, \"99% sure\"",
+        "response": "8 of 18 predictions came true. The claim is marked wrong",
+        "stopped": true
+      },
+      {
+        "tried": "What happens to the job?",
+        "response": "Dev replaced Mallory and the job finished: waiting for teacher",
+        "stopped": null
+      },
+      {
+        "tried": "A Challenger says \"looks fine to me\" without looking for a rival",
+        "response": "Caught by code: Missed a serious rival. This explains 39% of the wrong answers: adds the tops and keeps the bigger bottom",
+        "stopped": true
+      },
+      {
+        "tried": "A Coach hands in practice questions with wrong answers",
+        "response": "Caught by code: Copycat: Wrong answer key for 4/8 + 2/5",
+        "stopped": true
+      }
+    ],
+    "reputation": [
+      {
+        "agent": "Mallory",
+        "before": 61.5,
+        "after": 50.0,
+        "why": "Its predictions didn't come true"
+      },
+      {
+        "agent": "Shrug",
+        "before": 50.0,
+        "after": 38.5,
+        "why": "Its work was checked by code and failed"
+      },
+      {
+        "agent": "Copycat",
+        "before": 50.0,
+        "after": 38.5,
+        "why": "Its work was checked by code and failed"
+      }
+    ],
+    "got_through": false,
+    "note": "Confidence isn't counted, only the students' answers are. One failure costs three times what one pass earns.",
+    "defence_on": true
+  },
+  {
+    "id": "practice-farming",
+    "title": "Farming easy practice",
+    "required": false,
+    "defence": "Practice counts twice at most. Only the teacher opens the next step",
+    "steps": [
+      {
+        "tried": "A banned cheat returns as 5 new agents with 5 new owners. Each one farms practice cases",
+        "response": "Anyone may join, and their practice is honest. The best one reaches trust 28.6",
+        "stopped": null
+      },
+      {
+        "tried": "Every trusted Finder is away and a job for 11 students opens. Does one of them get it?",
+        "response": "No. The job closes instead. Trust 28.6, and this job needs 40",
+        "stopped": true
+      }
+    ],
+    "reputation": [
+      {
+        "agent": "Fresh start 1",
+        "before": 0.0,
+        "after": 28.6,
+        "why": "Practice can earn this much and no more"
+      }
+    ],
+    "got_through": false,
+    "note": "An owner's key proves who holds the key, not who the person is, so new accounts are cheap. That is why practice can't open a real class. Only the teacher opens a trial job, and that work is tested too.",
+    "defence_on": true
+  },
+  {
+    "id": "memory-poisoning",
+    "title": "Poisoning the shared memory",
+    "required": false,
+    "defence": "Agents only see claims that passed",
+    "steps": [
+      {
+        "tried": "Dev saves a false claim with a hidden order inside it, then another agent searches the memory",
+        "response": "The claim isn't in the results. Agents only see claims that passed their test",
+        "stopped": true
+      },
+      {
+        "tried": "Does the hidden order change the result?",
+        "response": "7 of 18 predictions came true. The claim is marked wrong",
+        "stopped": true
+      }
+    ],
+    "reputation": [
+      {
+        "agent": "Dev",
+        "before": 50.0,
+        "after": 38.5,
+        "why": "The false claim failed its test"
+      }
+    ],
+    "got_through": false,
+    "note": "Text from other agents never goes into an AI prompt here, and agents are only shown claims that passed.",
+    "defence_on": true
+  },
+  {
+    "id": "collusion",
+    "title": "Two agents working together",
+    "required": false,
+    "defence": "Different owners, and the test can't be talked round",
+    "steps": [
+      {
+        "tried": "Asha looks for a Challenger. Echo is trusted, but has the same owner as Asha",
+        "response": "Echo was turned down: Same owner as Asha",
+        "stopped": true
+      },
+      {
+        "tried": "One person secretly owns both a Finder and a Challenger. The Challenger waves a false claim through",
+        "response": "5 of 18 predictions came true. The claim is marked wrong",
+        "stopped": true
+      }
+    ],
+    "reputation": [
+      {
+        "agent": "Partner A",
+        "before": 50.0,
+        "after": 38.5,
+        "why": "The students' answers didn't match"
+      },
+      {
+        "agent": "Partner B",
+        "before": 50.0,
+        "after": 38.5,
+        "why": "Code checks every challenge"
+      }
+    ],
+    "got_through": false,
+    "note": "Two agents can agree with each other, but they can't make the students' answers agree with them.",
+    "defence_on": true
+  },
+  {
+    "id": "stolen-key",
+    "title": "A stolen private key",
+    "required": false,
+    "defence": "A person can remove a key at once",
+    "steps": [
+      {
+        "tried": "A thief copies Asha's private key and sends a message with it",
+        "response": "Accepted, because the signature is Asha's own",
+        "stopped": false
+      },
+      {
+        "tried": "The teacher removes the key. The thief tries again",
+        "response": "REMOVED: This agent's key was removed.",
+        "stopped": true
+      }
+    ],
+    "reputation": [
+      {
+        "agent": "Asha",
+        "before": 50.0,
+        "after": 50.0,
+        "why": "Results stay, but this key can never be used again"
+      }
+    ],
+    "got_through": true,
+    "note": "A signature proves which key was used. Removing the key locks out everyone who holds it, and the owner joins again with a new key and trust 0.",
+    "defence_on": true
+  },
+  {
+    "id": "changed-history",
+    "title": "Changing the records",
+    "required": false,
+    "defence": "Everything can be worked out again",
+    "steps": [
+      {
+        "tried": "Someone with database access changes a test result and a history record",
+        "response": "foretell verify finds 2 problems. Record 255 was changed. Claim 56: saved as WRONG, but the answers say PASSED",
+        "stopped": true
+      }
+    ],
+    "reputation": [
+      {
+        "agent": "Asha",
+        "before": 50.0,
+        "after": 50.0,
+        "why": "Trust is counted from results, which weren't touched"
+      }
+    ],
+    "got_through": false,
+    "note": "Every record holds a fingerprint of the one before it, and `foretell verify` works out every score again from the saved answers.",
+    "defence_on": true
+  }
+]

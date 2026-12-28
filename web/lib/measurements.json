@@ -1,0 +1,104 @@
+{
+  "single_students": {
+    "group_size": 1,
+    "trials_per_case": 300,
+    "true_claims_passed_pct": {
+      "lowest": 95.33,
+      "highest": 99.0
+    },
+    "false_claims_passed_pct": {
+      "average": 0.227,
+      "worst": 16.67,
+      "worst_case": "bottom_only claimed as big_bottom_big_value",
+      "cases": 144
+    },
+    "unclear_after_one_round_pct": {
+      "true_claims": 2.44,
+      "false_claims": 1.72
+    },
+    "false_claims_with_named_rival_pct": {
+      "worst": 2.33
+    }
+  },
+  "groups_of_three": {
+    "group_size": 3,
+    "trials_per_case": 150,
+    "true_claims_passed_pct": {
+      "lowest": 96.0,
+      "highest": 99.33
+    },
+    "false_claims_passed_pct": {
+      "average": 0.199,
+      "worst": 13.33,
+      "worst_case": "bottom_only claimed as big_bottom_big_value",
+      "cases": 144
+    },
+    "unclear_after_one_round_pct": {
+      "true_claims": 2.33,
+      "false_claims": 1.76
+    },
+    "false_claims_with_named_rival_pct": {
+      "worst": 2.0
+    }
+  },
+  "groups_of_eight": {
+    "group_size": 8,
+    "trials_per_case": 100,
+    "true_claims_passed_pct": {
+      "lowest": 95.0,
+      "highest": 100.0
+    },
+    "false_claims_passed_pct": {
+      "average": 0.0,
+      "worst": 0.0,
+      "worst_case": "bottom_only claimed as straight_across",
+      "cases": 144
+    },
+    "unclear_after_one_round_pct": {
+      "true_claims": 3.08,
+      "false_claims": 0.81
+    },
+    "false_claims_with_named_rival_pct": {
+      "worst": 0.0
+    }
+  },
+  "padding_pass_pct": {
+    "0 of 8 don't belong": 96.33,
+    "1 of 8 don't belong": 87.33,
+    "2 of 8 don't belong": 60.0,
+    "3 of 8 don't belong": 0.0,
+    "4 of 8 don't belong": 0.0
+  },
+  "whole_classes": {
+    "classes": 100,
+    "students_with_a_known_mistake": 1300,
+    "found": 1047,
+    "said_unknown": 253,
+    "named_wrongly": 0,
+    "students_without_one_named_anyway": 1,
+    "groups": 256,
+    "groups_with_a_serious_rival": 55
+  },
+  "limit_for_a_serious_rival": {
+    "10%": {
+      "true_claims_that_get_a_rival_pct": 24.32,
+      "wrong_claims_where_the_real_cause_is_named_pct": 100.0,
+      "wrong_claims_left_without_a_rival_pct": 0.0
+    },
+    "20%": {
+      "true_claims_that_get_a_rival_pct": 18.36,
+      "wrong_claims_where_the_real_cause_is_named_pct": 100.0,
+      "wrong_claims_left_without_a_rival_pct": 0.0
+    },
+    "30%": {
+      "true_claims_that_get_a_rival_pct": 14.64,
+      "wrong_claims_where_the_real_cause_is_named_pct": 99.01,
+      "wrong_claims_left_without_a_rival_pct": 0.99
+    },
+    "40%": {
+      "true_claims_that_get_a_rival_pct": 6.95,
+      "wrong_claims_where_the_real_cause_is_named_pct": 99.01,
+      "wrong_claims_left_without_a_rival_pct": 0.99
+    }
+  }
+}
