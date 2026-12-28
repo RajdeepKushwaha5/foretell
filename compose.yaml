@@ -1,0 +1,57 @@
+# PostgreSQL, one web server and two agent workers.
+# A worker gets its own agents' keys and the web server's address, nothing else: no database, no exam secret.
+# The database has no password because only the web server is on its private network.
+name: foretell  # a fixed name, so the saved data is found again from any folder
+x-worker: &worker
+  image: foretell
+  environment:
+    FORETELL_AI_KEY: ${FORETELL_AI_KEY:-}
+  networks: [agents]
+  healthcheck: { disable: true }
+  depends_on:
+    web: { condition: service_healthy }
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: foretell
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes: [records:/var/lib/postgresql/data]
+    networks: [database]
+    healthcheck:
+      test: pg_isready -U foretell
+      interval: 2s
+      retries: 30
+  web:
+    build: .
+    image: foretell
+    command: >-
+      foretell serve --host 0.0.0.0 --data /data
+      --hand-out /keys/finders Asha Dev
+      --hand-out /keys/others Ravi Meera Echo NewBot Tara Neel
+    environment:
+      FORETELL_DATABASE_URL: postgresql+psycopg://foretell@db/foretell
+      FORETELL_AI_KEY: ${FORETELL_AI_KEY:-}
+    ports: ["127.0.0.1:${FORETELL_PORT:-8000}:8000"]
+    volumes: [secrets:/data, finder-keys:/keys/finders, other-keys:/keys/others]
+    networks: [database, agents]
+    depends_on:
+      db: { condition: service_healthy }
+  finders:
+    <<: *worker
+    command: foretell work --url http://web:8000 --keys /keys/finders --replies /tmp/ai-replies
+    volumes: [finder-keys:/keys/finders:ro]
+  challengers-and-coaches:
+    <<: *worker
+    command: foretell work --url http://web:8000 --keys /keys/others --replies /tmp/ai-replies
+    volumes: [other-keys:/keys/others:ro]
+
+networks:
+  database: { internal: true }
+  agents:
+volumes:
+  records:
+  secrets:
+  finder-keys:
+  other-keys:
