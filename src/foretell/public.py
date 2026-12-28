@@ -56,9 +56,8 @@ class Visits:
                 visit.end()
             folder = Path(tempfile.mkdtemp(prefix="visit-", dir=self._home))
             shutil.copytree(self._ready, folder, dirs_exist_ok=True)
-            app = create_app(folder, pace=self._pace)
+            app = create_app(folder, pace=self._pace, public=True)
             key = app.state.teacher_key = secrets.token_urlsafe(18)
-            app.state.saved_attacks = True
             app.state.runner.start()
             with self._guard:
                 self._open[key] = Visit(app, folder, self._clock())

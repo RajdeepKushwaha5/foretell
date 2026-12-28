@@ -77,6 +77,7 @@ def test_a_round_of_predict_me_over_http(site):
 
 def test_attacks_show_their_saved_runs(site):
     web = visitor(site)
+    assert web.get("/api/health").json()["public"]  # the page asks this to choose its words
     on = web.post("/api/attacks/bad-work", json={}).json()
     off = web.post("/api/attacks/bad-work", json={"without_defence": True}).json()
     assert on["saved"] and not on["got_through"]

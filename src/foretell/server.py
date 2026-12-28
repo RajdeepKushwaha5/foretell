@@ -363,7 +363,7 @@ def choose_brain(request: Request, body: BrainChoice) -> dict[str, str]:
 def attack(request: Request, name: str, body: AttackRequest) -> dict[str, Any]:
     if name not in ATTACKS or (body.without_defence and ATTACKS[name].off is None):
         raise Refused("NOT_FOUND", "Unknown attack.")
-    if getattr(_app(request), "saved_attacks", False):
+    if _app(request).public:
         return _saved_attack(name, body.without_defence)
     lock: threading.Lock = _app(request).attack_lock
     if not lock.acquire(blocking=False):
