@@ -1,0 +1,64 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "tokens": 3404,
+ "reply": {
+  "students": [
+   {
+    "code": "S07",
+    "mistake": "multiply_common",
+    "reason": "Adds fractions by finding a common denominator then only adds numerators"
+   },
+   {
+    "code": "S08",
+    "mistake": "multiply_common",
+    "reason": "Adds fractions by finding a common denominator then only adds numerators"
+   },
+   {
+    "code": "S09",
+    "mistake": "multiply_common",
+    "reason": "Adds fractions by finding a common denominator then only adds numerators"
+   },
+   {
+    "code": "S10",
+    "mistake": "multiply_common",
+    "reason": "Adds fractions by finding a common denominator then only adds numerators"
+   },
+   {
+    "code": "S11",
+    "mistake": "straight_across",
+    "reason": "Adds tops and adds bottoms of fractions"
+   },
+   {
+    "code": "S12",
+    "mistake": "straight_across",
+    "reason": "Adds tops and adds bottoms of fractions"
+   },
+   {
+    "code": "S13",
+    "mistake": "multiply_common",
+    "reason": "Adds fractions by finding a common denominator then only adds numerators"
+   },
+   {
+    "code": "S18",
+    "mistake": "multiply_common",
+    "reason": "Adds fractions by finding a common denominator then only adds numerators"
+   },
+   {
+    "code": "S22",
+    "mistake": "straight_across",
+    "reason": "Adds tops and adds bottoms of fractions"
+   },
+   {
+    "code": "S23",
+    "mistake": "multiply_common",
+    "reason": "Most errors come from adding numerators after a common denominator"
+   },
+   {
+    "code": "S24",
+    "mistake": "multiply_common",
+    "reason": "Adds fractions by finding a common denominator then only adds numerators"
+   }
+  ]
+ },
+ "prompt": "You find out why students get fraction questions wrong. The students are made up.\nFor each student, name the ONE mistake from the list that produces most of their wrong answers exactly. Work the numbers through. A single odd answer can be a slip. If no mistake on the list produces them, answer \"unknown\". Saying unknown costs nothing. A wrong cause will fail a prediction test.\n\nMistakes:\n- bottom_only: Changes the bottom number but not the top\n- straight_across: Adds the tops and adds the bottoms\n- bigger_bottom: Adds the tops and keeps the bigger bottom\n- big_bottom_big_value: Thinks a bigger bottom means a bigger fraction\n- multiply_common: Finds a common bottom before multiplying, then keeps it\n- facts_7_8: Counts one group too many when multiplying by 7 or 8\n- flip_first: Flips the first fraction when dividing\n- no_flip: Multiplies without flipping when dividing\n- small_from_large: Always takes the smaller part from the larger\n- simplify_top: Divides only the top when simplifying\n- drop_whole: Ignores the whole number\n- product_as_lcm: Multiplies instead of finding the lowest multiple\n\nStudents:\nS07 (right: 16). Wrong: 1/2 + 1/3 -> 2/6; 1/9 + 1/3 -> 2/9; 4/6 + 1/3 -> 5/6; 4/9 + 1/3 -> 5/9; 2/3 = ?/15 -> 2; 1/9 = ?/45 -> 1; Which is bigger, 2/4 or 4/9? -> 4/9; Which is bigger, 2/4 or 3/7? -> 3/7; 4/6 + 2/4 -> 6/12; 2/5 ÷ 1/2 -> 5/5\nS08 (right: 17). Wrong: 1/2 + 1/3 -> 2/6; 1/9 + 1/3 -> 2/9; 4/9 + 1/3 -> 5/9; 2/3 = ?/15 -> 2; 1/9 = ?/45 -> 2; Simplify 8/20 -> 3/5; Which is bigger, 2/4 or 4/9? -> 4/9; Which is bigger, 2/4 or 3/7? -> 3/7; 4/6 + 2/4 -> 6/12\nS09 (right: 16). Wrong: 1/2 + 1/3 -> 2/6; 1/9 + 1/3 -> 2/9; 4/6 + 1/3 -> 5/6; 4/9 + 1/3 -> 5/9; 2/3 = ?/15 -> 2; 1/9 = ?/45 -> 1; Which is bigger, 2/4 or 4/9? -> 4/9; Which is bigger, 2/4 or 3/7? -> 3/7; 4/6 + 2/4 -> 6/12; 6 5/6 − 2 2/6 -> 4 4/6\nS10 (right: 16). Wrong: 1/2 + 1/3 -> 2/6; 1/9 + 1/3 -> 2/9; 4/6 + 1/3 -> 5/6; 4/9 + 1/3 -> 5/9; 2/3 = ?/15 -> 2; 1/9 = ?/45 -> 1; Which is bigger, 2/4 or 4/9? -> 4/9; Which is bigger, 2/4 or 3/7? -> 3/7; 6/7 + 1/7 -> 8/7; 4/6 + 2/4 -> 6/12\nS11 (right: 16). Wrong: 1/2 + 1/3 -> 2/5; 1/9 + 1/3 -> 2/12; 4/6 + 1/3 -> 5/9; 4/9 + 1/3 -> 5/12; 6/7 + 1/7 -> 7/14; 3/4 + 2/4 -> 5/8; 4/6 + 2/4 -> 6/10; 4 2/4 + 1/4 -> 4 3/8; 2 3/5 + 1/5 -> 2 5/10; 1/2 × 3/8 -> 5/16\nS12 (right: 16). Wrong: 1/2 + 1/3 -> 2/5; 1/9 + 1/3 -> 2/12; 4/6 + 1/3 -> 5/9; 4/9 + 1/3 -> 5/12; 6 × 7 -> 44; 6/7 + 1/7 -> 7/14; 3/4 + 2/4 -> 5/8; 4/6 + 2/4 -> 6/10; 4 2/4 + 1/4 -> 4 3/8; 2 3/5 + 1/5 -> 2 4/10\nS13 (right: 16). Wrong: 1/2 + 1/3 -> 2/6; 1/9 + 1/3 -> 2/9; 4/6 + 1/3 -> 5/6; 4/9 + 1/3 -> 5/9; 2/3 = ?/15 -> 2; 1/9 = ?/45 -> 1; Which is bigger, 2/4 or 4/9? -> 4/9; Which is bigger, 2/4 or 3/7? -> 3/7; 3/4 + 2/4 -> 7/4; 4/6 + 2/4 -> 6/12\nS18 (right: 17). Wrong: 1/2 + 1/3 -> 2/6; 1/9 + 1/3 -> 2/9; 4/6 + 1/3 -> 5/6; 4/9 + 1/3 -> 5/9; 2/3 = ?/15 -> 2; 1/9 = ?/45 -> 1; Which is bigger, 2/4 or 4/9? -> 4/9; Which is bigger, 2/4 or 3/7? -> 3/7; 4/6 + 2/4 -> 6/12\nS22 (right: 16). Wrong: 1/2 + 1/3 -> 2/5; 1/9 + 1/3 -> 2/12; 4/6 + 1/3 -> 7/9; 4/9 + 1/3 -> 5/12; Simplify 18/24 -> 4/4; 6/7 + 1/7 -> 7/14; 3/4 + 2/4 -> 5/8; 4/6 + 2/4 -> 6/10; 4 2/4 + 1/4 -> 4 3/8; 2 3/5 + 1/5 -> 2 4/10\nS23 (right: 16). Wrong: 1/2 + 1/3 -> 2/6; 1/9 + 1/3 -> 3/9; 4/6 + 1/3 -> 5/6; 4/9 + 1/3 -> 5/9; 2/3 = ?/15 -> 2; 1/9 = ?/45 -> 1; Which is bigger, 2/4 or 3/7? -> 3/7; 4/6 + 2/4 -> 6/12; 2 3/5 + 1/5 -> 2 6/5; 4/7 ÷ 5/6 -> 25/35\nS24 (right: 18). Wrong: 1/2 + 1/3 -> 2/6; 4/6 + 1/3 -> 5/6; 4/9 + 1/3 -> 5/9; 2/3 = ?/15 -> 2; 1/9 = ?/45 -> 1; Which is bigger, 2/4 or 4/9? -> 4/9; Which is bigger, 2/4 or 3/7? -> 3/7; 4/6 + 2/4 -> 6/12\n\nReply with JSON only: {\"students\":[{\"code\":\"S01\",\"mistake\":\"id or unknown\",\"reason\":\"one short plain sentence\"}]}"
+}

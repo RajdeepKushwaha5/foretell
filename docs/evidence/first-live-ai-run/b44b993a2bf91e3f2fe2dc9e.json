@@ -1,0 +1,9 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "tokens": 973,
+ "reply": {
+  "rival": "null",
+  "reason": "no other mistake accounts for at least a fifth of the errors"
+ },
+ "prompt": "You challenge a claim about why a group of made-up students gets fraction questions wrong.\nClaimed mistake: multiply_common: Finds a common bottom before multiplying, then keeps it\n\nMistakes:\n- bottom_only: Changes the bottom number but not the top\n- straight_across: Adds the tops and adds the bottoms\n- bigger_bottom: Adds the tops and keeps the bigger bottom\n- big_bottom_big_value: Thinks a bigger bottom means a bigger fraction\n- multiply_common: Finds a common bottom before multiplying, then keeps it\n- facts_7_8: Counts one group too many when multiplying by 7 or 8\n- flip_first: Flips the first fraction when dividing\n- no_flip: Multiplies without flipping when dividing\n- small_from_large: Always takes the smaller part from the larger\n- simplify_top: Divides only the top when simplifying\n- drop_whole: Ignores the whole number\n- product_as_lcm: Multiplies instead of finding the lowest multiple\n\nThe group's wrong answers:\n1/2 + 1/3 -> 2/6 (8 times)\n2/3 = ?/15 -> 2 (8 times)\n4/6 + 2/4 -> 6/12 (8 times)\n4/9 + 1/3 -> 5/9 (8 times)\nWhich is bigger, 2/4 or 3/7? -> 3/7 (8 times)\n1/9 = ?/45 -> 1 (7 times)\n4/6 + 1/3 -> 5/6 (7 times)\nWhich is bigger, 2/4 or 4/9? -> 4/9 (7 times)\n1/9 + 1/3 -> 2/9 (6 times)\n1/9 + 1/3 -> 3/9 (1 times)\n1/9 = ?/45 -> 2 (1 times)\n2 3/5 + 1/5 -> 2 6/5 (1 times)\n2/5 ÷ 1/2 -> 5/5 (1 times)\n3/4 + 2/4 -> 7/4 (1 times)\n4/7 ÷ 5/6 -> 25/35 (1 times)\n6 5/6 − 2 2/6 -> 4 4/6 (1 times)\n6/7 + 1/7 -> 8/7 (1 times)\nSimplify 8/20 -> 3/5 (1 times)\n\nWhich OTHER mistake on the list also produces the largest number of these exact wrong answers? Work the numbers through. Name it only if it produces at least a fifth of them. Otherwise answer null.\nReply with JSON only: {\"rival\":\"id or null\",\"reason\":\"one short plain sentence\"}"
+}

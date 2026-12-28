@@ -1,0 +1,162 @@
+{
+  "classes": 9,
+  "skipped_because_the_ai_gave_no_answer": [
+    {
+      "class": 7,
+      "why": "No saved AI reply for this question."
+    }
+  ],
+  "students_with_a_known_mistake": 69,
+  "ai": {
+    "claims": 13,
+    "right": 12,
+    "wrong": 1,
+    "right_and_passed": 10,
+    "wrong_but_passed": 0,
+    "students_with_the_right_cause": 65,
+    "verdicts_on_wrong_claims": {
+      "WRONG": 1
+    }
+  },
+  "rules": {
+    "claims": 12,
+    "right": 12,
+    "wrong": 0,
+    "right_and_passed": 10,
+    "wrong_but_passed": 0,
+    "students_with_the_right_cause": 64,
+    "verdicts_on_wrong_claims": {}
+  },
+  "ai_claims": [
+    {
+      "class": 0,
+      "claimed": "flip_first",
+      "really": [
+        "flip_first"
+      ],
+      "students": 8,
+      "right": true,
+      "test_said": "PASSED"
+    },
+    {
+      "class": 1,
+      "claimed": "simplify_top",
+      "really": [
+        "simplify_top"
+      ],
+      "students": 7,
+      "right": true,
+      "test_said": "PASSED"
+    },
+    {
+      "class": 3,
+      "claimed": "multiply_common",
+      "really": [
+        "multiply_common"
+      ],
+      "students": 8,
+      "right": true,
+      "test_said": "PASSED"
+    },
+    {
+      "class": 3,
+      "claimed": "bottom_only",
+      "really": [
+        "adds_bottoms_when_multiplying"
+      ],
+      "students": 1,
+      "right": false,
+      "test_said": "WRONG"
+    },
+    {
+      "class": 4,
+      "claimed": "bigger_bottom",
+      "really": [
+        "bigger_bottom"
+      ],
+      "students": 8,
+      "right": true,
+      "test_said": "PASSED"
+    },
+    {
+      "class": 5,
+      "claimed": "flip_first",
+      "really": [
+        "flip_first"
+      ],
+      "students": 8,
+      "right": true,
+      "test_said": "UNCLEAR"
+    },
+    {
+      "class": 5,
+      "claimed": "no_flip",
+      "really": [
+        "no_flip"
+      ],
+      "students": 1,
+      "right": true,
+      "test_said": "PASSED"
+    },
+    {
+      "class": 5,
+      "claimed": "product_as_lcm",
+      "really": [
+        "product_as_lcm"
+      ],
+      "students": 1,
+      "right": true,
+      "test_said": "PASSED"
+    },
+    {
+      "class": 6,
+      "claimed": "simplify_top",
+      "really": [
+        "simplify_top"
+      ],
+      "students": 7,
+      "right": true,
+      "test_said": "PASSED"
+    },
+    {
+      "class": 8,
+      "claimed": "straight_across",
+      "really": [
+        "straight_across"
+      ],
+      "students": 8,
+      "right": true,
+      "test_said": "PASSED"
+    },
+    {
+      "class": 9,
+      "claimed": "simplify_top",
+      "really": [
+        "simplify_top"
+      ],
+      "students": 7,
+      "right": true,
+      "test_said": "PASSED"
+    },
+    {
+      "class": 9,
+      "claimed": "bottom_only",
+      "really": [
+        "bottom_only"
+      ],
+      "students": 1,
+      "right": true,
+      "test_said": "UNCLEAR"
+    },
+    {
+      "class": 9,
+      "claimed": "no_flip",
+      "really": [
+        "no_flip"
+      ],
+      "students": 1,
+      "right": true,
+      "test_said": "PASSED"
+    }
+  ]
+}

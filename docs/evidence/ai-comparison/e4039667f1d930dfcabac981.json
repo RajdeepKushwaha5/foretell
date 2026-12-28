@@ -1,0 +1,25 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "tokens": 5241,
+ "reply": {
+  "groups": [
+   {
+    "group": 1,
+    "mistake": "straight_across",
+    "reason": "adds numerators and adds denominators for each addition"
+   },
+   {
+    "group": 2,
+    "mistake": "straight_across",
+    "reason": "adds numerators and adds denominators for each addition"
+   },
+   {
+    "group": 3,
+    "mistake": "unknown",
+    "reason": "the given answers do not match any listed mistake"
+   }
+  ]
+ },
+ "effort": "medium",
+ "prompt": "You find out why students get fraction questions wrong. The students are made up. Each group below wrote nearly the same wrong answers.\nFor each group, name the mistake on the list that produces most of these answers exactly. Check it on two answers. One mistake can show up in several kinds of question. If none fits, use \"unknown\", which costs nothing. A wrong cause will fail a prediction test.\n\nMistakes:\n- bottom_only: Changes the bottom number but not the top. Only in: equivalent, add_unlike, compare. For example 2/6 = ?/12 -> 2; 3/5 + 4/8 -> 7/40\n- straight_across: Adds the tops and adds the bottoms. Only in: add_like, add_unlike, mixed. For example 2/8 + 2/8 -> 4/16; 2/3 + 1/5 -> 3/8\n- bigger_bottom: Adds the tops and keeps the bigger bottom. Only in: add_unlike. For example 1/4 + 1/3 -> 2/4; 1/4 + 4/5 -> 5/5\n- big_bottom_big_value: Thinks a bigger bottom means a bigger fraction. Only in: compare. For example Which is bigger, 2/6 or 2/4? -> 2/6; Which is bigger, 4/7 or 2/3? -> 4/7\n- multiply_common: Finds a common bottom before multiplying, then keeps it. Only in: multiply. For example 7/8 × 1/2 -> 28/8; 2/3 × 1/5 -> 30/15\n- facts_7_8: Counts one group too many when multiplying by 7 or 8. Only in: times_facts, equivalent, add_unlike, multiply, divide. For example 8 × 8 -> 72; 1/3 = ?/21 -> 8\n- flip_first: Flips the first fraction when dividing. Only in: divide. For example 4/7 ÷ 3/4 -> 21/16; 5/7 ÷ 2/4 -> 14/20\n- no_flip: Multiplies without flipping when dividing. Only in: divide. For example 7/8 ÷ 8/9 -> 56/72; 1/6 ÷ 1/9 -> 1/54\n- small_from_large: Always takes the smaller part from the larger. Only in: subtract. For example 3 3/8 − 2 5/8 -> 1 2/8; 8 1/8 − 4 4/8 -> 4 3/8\n- simplify_top: Divides only the top when simplifying. Only in: simplify. For example Simplify 48/54 -> 8/54; Simplify 2/18 -> 1/18\n- drop_whole: Ignores the whole number. Only in: mixed. For example 5 1/8 + 4/8 -> 5/8; 2 3/7 + 2/7 -> 5/7\n- product_as_lcm: Multiplies instead of finding the lowest multiple. Only in: lcm. For example Lowest common multiple of 6 and 12 -> 72; Lowest common multiple of 6 and 9 -> 54\n\nGroup 1 (7 students): 1/2 + 1/3 -> 2/5; 1/2 + 7/8 -> 8/10; 1/4 + 1/2 -> 2/6; 2/6 + 1/2 -> 3/8; 2/7 + 2/7 -> 4/14; 3/9 + 1/9 -> 4/18; 3/9 + 2/3 -> 5/12; 5 4/8 + 3/8 -> 5 7/16\nGroup 2 (1 students): 1/2 + 1/3 -> 3/5; 1/2 + 7/8 -> 8/10; 1/4 + 1/2 -> 2/6; 2 1/7 + 5/7 -> 2 6/14; 2/6 + 1/2 -> 3/8; 2/7 + 2/7 -> 4/14; 3/9 + 1/9 -> 4/18; 3/9 + 2/3 -> 5/12\nGroup 3 (1 students): 2 1/7 + 5/7 -> 2 8/7; 2/4 × 5/6 -> 12/10; 2/7 + 2/7 -> 5/7; 2/8 × 2/4 -> 4/12; 6/9 × 1/4 -> 6/13; Simplify 6/24 -> 2/4\n\nReply with JSON only: {\"groups\":[{\"group\":1,\"mistake\":\"id or unknown\",\"reason\":\"one short plain sentence\"}]}"
+}

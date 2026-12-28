@@ -1,0 +1,8 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "tokens": 277,
+ "reply": {
+  "note": "When you add fractions, you keep the size of each piece the same, so you only add the tops (numerators). The bottom (denominator) stays the same because it tells you how big each piece is. For example, 1/4 + 2/4 = (1+2)/4 = 3/4."
+ },
+ "prompt": "Write a note a teacher can read aloud to students aged 10 to 12 who make this fraction mistake: Adds the tops and adds the bottoms. The idea to teach: The bottom names the size of the piece. Adding pieces doesn't change their size.\nThree short, friendly sentences with one small correct worked example. Plain words.\nReply with JSON only: {\"note\":\"...\"}"
+}
